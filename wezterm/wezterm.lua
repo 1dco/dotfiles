@@ -72,6 +72,18 @@ if target:find("windows") then
     "--cd",
     "~",
   }
+  -- config.default_prog = {
+  --   "C:\\WINDOWS\\system32\\wsl.exe",
+  --   "--distribution", "archLinux",
+  --   "--cd", "~",
+  --   "--exec", "$HOME/.local/bin/wezterm-record",
+  -- }
+  -- #!/bin/sh
+  -- set -eu
+  -- dir="$HOME/wezterm-logs"
+  -- mkdir -p "$dir"
+  -- file="$dir/session-$(date '+%Y%m%d-%H%M%S')-$$.cast"
+  -- exec asciinema rec --capture-input --command 'zsh -l' "$file"
   config.window_background_image = "C:\\Wallpaper\\wall0.png"
   config.window_background_image_hsb = {
     -- Darken the background image by reducing it to 1/3rd
@@ -96,6 +108,16 @@ elseif target:find("apple") then
     -- font = wezterm.font { family = 'CaskaydiaCove Nerd Font', weight = 'Bold' }, -- Optional: customize font family/weight
     font_size = 16.0, -- Set your desired tab bar font size here
   }
+  --config.default_prog = {
+  --  wezterm.home_dir .. "/.local/bin/wezterm-record",
+  --}
+  -- # ~/.local/bin/wezterm-record
+  --#!/bin/sh
+  --set -eu
+  --log_dir="$HOME/wezterm-logs"
+  --mkdir -p "$log_dir"
+  --log="$log_dir/session-$(date '+%Y%m%d-%H%M%S')-$$.cast"
+  --exec wezterm record -o "$log" zsh -l
 elseif target:find("linux") then
   config.font_size = 14
   config.enable_wayland = false
@@ -108,6 +130,16 @@ elseif target:find("linux") then
     hue = 1.0,
     saturation = 1.0,
   }
+  --config.default_prog = {
+  --  wezterm.home_dir .. "/.local/bin/wezterm-record",
+  --}
+  -- # ~/.local/bin/wezterm-record
+  --#!/bin/sh
+  --set -eu
+  --log_dir="$HOME/wezterm-logs"
+  --mkdir -p "$log_dir"
+  --log="$log_dir/session-$(date '+%Y%m%d-%H%M%S')-$$.cast"
+  --exec wezterm record -o "$log" zsh -l
 end
 
 config.scrollback_lines = 10000
@@ -148,6 +180,28 @@ wezterm.on("format-tab-title", function(tab, tabs, panes, config, hover, max_wid
   end
   return title
 end)
+
+config.launch_menu = {
+  {
+    label = "Arch zsh (record)",
+    args = {
+      "C:\\WINDOWS\\system32\\wsl.exe",
+      "--distribution", "archLinux",
+      "--cd", "~",
+      "--exec", "sh", "-lc",
+      'exec "$HOME/.local/bin/wezterm-record"',
+    },
+  },
+  {
+    label = "Arch zsh (no recording)",
+    args = {
+      "C:\\WINDOWS\\system32\\wsl.exe",
+      "--distribution", "archLinux",
+      "--cd", "~",
+      "--exec", "zsh", "-l",
+    },
+  },
+}
 
 config.window_decorations = "INTEGRATED_BUTTONS|RESIZE"
 

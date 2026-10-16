@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+
+dir="$HOME/wezterm-logs"
+mkdir -p "$dir"
+file="$dir/session-$(date '+%Y%m%d-%H%M%S')-$$.cast"
+
+exec asciinema rec --capture-input --command 'zsh -l' "$file"
