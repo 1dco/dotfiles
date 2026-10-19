@@ -103,6 +103,8 @@ Standard Shortcut
 - Ctrl-n, Down, Select the autocomplete down
 - Ctrl-e, Ignore the autocomplete
 - Ctrl-y, Accept the autocomplete
+- Ctrl-v, (Shift+I) to insert block, and escape to apply to all line
+- Ctrl-v, (Shift+A) to append the end of the block, and escape to apply to all line
 
 ## Installing libsecret
 
