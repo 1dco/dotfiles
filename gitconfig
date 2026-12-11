@@ -22,4 +22,5 @@
   email = 73421098+1dco@users.noreply.github.com
   name = DJay
 [credential]
-	helper = /usr/share/git/credential/libsecret/git-credential-libsecret
+	# helper = /usr/share/git/credential/libsecret/git-credential-libsecret
+  helper = /usr/local/bin/pass-git-helper
